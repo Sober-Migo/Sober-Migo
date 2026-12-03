@@ -77,9 +77,21 @@ FastAPI speech backend: chunking, multi-model Egyptian Arabic analysis, Docker-r
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+
+#### Fasten Your Seat Belts — Applied AI Product Studio
+[Repository](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/render-deploy) · [Live product studio](https://sober-migo-fasten-your-seat-belts-ai.hf.space/) · [All five recorded demos](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/render-deploy/README.md#product-gallery)
+
+Five customer-facing AI products built on real-world datasets, with training work separated from product applications and a shared custom frontend.
+
+<img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/render-deploy/01_machine_learning/assets/demo.gif" alt="Store Sales Outlook recorded forecast demo" width="100%"/>
+
+</td>
+</tr>
 </table>
 
-**Also:** [HelloML](https://github.com/Sober-Migo/HelloML) · [Fasten_Your_Seat_Belts](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts) (course catalog) · [ML](https://github.com/Sober-Migo/Coursera_Machine_Learning_Specialization) · [DL](https://github.com/Sober-Migo/Coursera_Deep_Learning_Specialization) · [NLP](https://github.com/Sober-Migo/NLP_Specialization) · [IBM GenAI](https://github.com/Sober-Migo/IBM_Generative_AI_Engineering_with_LLMs_Specialization)
+**Also:** [HelloML](https://github.com/Sober-Migo/HelloML) · [ML](https://github.com/Sober-Migo/Coursera_Machine_Learning_Specialization) · [DL](https://github.com/Sober-Migo/Coursera_Deep_Learning_Specialization) · [NLP](https://github.com/Sober-Migo/NLP_Specialization) · [IBM GenAI](https://github.com/Sober-Migo/IBM_Generative_AI_Engineering_with_LLMs_Specialization)
 
 ---
 
