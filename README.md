@@ -81,11 +81,11 @@ FastAPI speech backend: chunking, multi-model Egyptian Arabic analysis, Docker-r
 <td colspan="2" valign="top">
 
 #### Fasten Your Seat Belts — Applied AI Product Studio
-[Repository](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/render-deploy) · [Live product studio](https://sober-migo-fasten-your-seat-belts-ai.hf.space/) · [All five recorded demos](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/render-deploy/README.md#product-gallery)
+[Repository](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/main) · [Live product studio](https://sober-migo-fasten-your-seat-belts-ai.hf.space/) · [All five recorded demos](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/main/README.md#full-portfolio-demo)
 
 Five customer-facing AI products built on real-world datasets, with training work separated from product applications and a shared custom frontend.
 
-<img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/render-deploy/01_machine_learning/assets/demo.gif" alt="Store Sales Outlook recorded forecast demo" width="100%"/>
+<img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/assets/full-demo.gif" alt="Full portfolio demo showing all five products" width="100%"/>
 
 </td>
 </tr>
