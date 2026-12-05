@@ -116,15 +116,15 @@ Five customer-facing products with separate training and app layers. Project des
 
 <ul>
 
-<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/95574346ad5cfddd294ebd8bf94905e934d66706">Declare Starlette TestClient dependency</a> · 2026-12-03</li>
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/ae5eada571de883e2f5cbcdd5305654791699268">Version portfolio assets on every deployment</a> · 2026-12-05</li>
 
-<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/993b18319a18e0fd9d199548464173489f301e02">Refresh product demo recordings and avoid ZeroGPU quota</a> · 2026-12-03</li>
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/0ff446f54989854d040877db7eedd2023007348d">Merge remote-tracking branch 'origin/main'</a> · 2026-12-05</li>
 
-<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/838a482ce624cd265e0761259a62c189aba92172">Add recorded demos to product portfolio</a> · 2026-12-03</li>
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/12dee7435116e0e95f24ef45cee685d0876a8548">Bust cached portfolio assets on deploy</a> · 2026-12-05</li>
 
-<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/c11fcb504d42f25af1268205daa3d3462a548229">Deploy product studio to Hugging Face ZeroGPU</a> · 2026-12-02</li>
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/1a72d95680dadfaae0a4dae985b7e4d92920b502">Restore portfolio styles and bust stale CSS cache</a> · 2026-12-05</li>
 
-<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/8f983a0a451e5751a80baddbe98f88836bcf9936">Prepare AI portfolio for Render deployment</a> · 2026-12-02</li>
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/140ce3b09c67a4f347a426dc4f5cce4ab04927b8">Merge remote-tracking branch 'origin/main'</a> · 2026-12-05</li>
 
 </ul>
 
