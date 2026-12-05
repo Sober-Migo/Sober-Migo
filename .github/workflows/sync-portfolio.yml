@@ -1,0 +1,154 @@
+name: Sync portfolio progress
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "README.md"
+      - ".github/workflows/sync-portfolio.yml"
+  schedule:
+    - cron: "19 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-portfolio-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync the portfolio section from the project repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const core = require("@actions/core");
+            const source = await github.rest.repos.getContent({
+              owner: "Sober-Migo",
+              repo: "Fasten_Your_Seat_Belts",
+              path: "README.md",
+              ref: "main",
+            });
+            if (Array.isArray(source.data) || !source.data.content) {
+              throw new Error("Could not read the public portfolio README.");
+            }
+            const readme = Buffer.from(source.data.content, "base64").toString("utf8");
+            const productsStart = readme.indexOf("## Products");
+            const architectureStart = readme.indexOf("\n## Architecture", productsStart);
+            if (productsStart < 0 || architectureStart < 0) {
+              throw new Error("The portfolio README is missing its Products table or Architecture heading.");
+            }
+
+            const projectFolders = {
+              "01": "01_machine_learning",
+              "02": "02_deep_learning",
+              "03": "03_nlp",
+              "04": "04_generative_ai_llms",
+              "05": "05_applied_systems/01_hermes_sql_assistant",
+            };
+            const escapeHtml = (value) => value
+              .replaceAll("&", "&amp;")
+              .replaceAll("<", "&lt;")
+              .replaceAll(">", "&gt;")
+              .replaceAll('"', "&quot;");
+            const rows = readme
+              .slice(productsStart, architectureStart)
+              .split(/\r?\n/)
+              .filter((line) => /^\|\s*\d{2}\s*\|/.test(line));
+            if (rows.length === 0) {
+              throw new Error("No numbered project rows were found in the Products table.");
+            }
+            const projectItems = rows.map((line) => {
+              const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+              if (cells.length < 5) {
+                throw new Error(`Malformed product row: ${line}`);
+              }
+              const [number, name, data, method, progress] = cells;
+              const folder = projectFolders[number];
+              if (!folder) {
+                throw new Error(`No project README mapping exists for zone ${number}.`);
+              }
+              return `<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/main/${folder}/README.md"><strong>${escapeHtml(number)} — ${escapeHtml(name)}</strong></a><br><strong>Data:</strong> ${escapeHtml(data)} · <strong>Method:</strong> ${escapeHtml(method)} · <strong>Progress:</strong> ${escapeHtml(progress)}</li>`;
+            });
+
+            const commits = await github.rest.repos.listCommits({
+              owner: "Sober-Migo",
+              repo: "Fasten_Your_Seat_Belts",
+              sha: "main",
+              per_page: 5,
+            });
+            const progressItems = commits.data.map((commit) => {
+              const title = commit.commit.message.split("\n", 1)[0];
+              const date = new Date(commit.commit.author.date).toISOString().slice(0, 10);
+              return `<li><a href="${escapeHtml(commit.html_url)}">${escapeHtml(title)}</a> · ${date}</li>`;
+            });
+
+            const startMarker = "<!-- FASTEN_PORTFOLIO_START -->";
+            const endMarker = "<!-- FASTEN_PORTFOLIO_END -->";
+            const portfolioSection = [
+              "#### Fasten Your Seat Belts — Applied AI Product Studio",
+              '<p><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/main">Repository</a> · <a href="https://sober-migo.github.io/Fasten_Your_Seat_Belts/">Live portfolio</a> · <a href="https://sober-migo-fasten-your-seat-belts-ai.hf.space/">Interactive product studio</a></p>',
+              "Five customer-facing products with separate training and app layers. Project descriptions and recent work sync from the repository.",
+              '<img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/assets/full-demo.gif" alt="Full portfolio demo showing all five products" width="100%"/>',
+              "<details>",
+              "<summary>Current projects and progress</summary>",
+              "<ul>",
+              ...projectItems,
+              "</ul>",
+              "</details>",
+              "<details>",
+              "<summary>Recent repository updates</summary>",
+              "<ul>",
+              ...progressItems,
+              "</ul>",
+              "</details>",
+            ].join("\n\n");
+
+            const profileFile = await github.rest.repos.getContent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path: "README.md",
+              ref: "main",
+            });
+            if (Array.isArray(profileFile.data) || !profileFile.data.content) {
+              throw new Error("Could not read the profile README contents.");
+            }
+            const profileReadme = Buffer.from(profileFile.data.content, "base64").toString("utf8");
+            const startIndex = profileReadme.indexOf(startMarker);
+            const endIndex = profileReadme.indexOf(endMarker);
+            let updatedReadme;
+            if (startIndex >= 0 && endIndex > startIndex) {
+              updatedReadme = profileReadme.slice(0, startIndex + startMarker.length)
+                + "\n\n" + portfolioSection + "\n\n"
+                + profileReadme.slice(endIndex);
+            } else if (startIndex >= 0 || endIndex >= 0) {
+              throw new Error("The profile README contains an incomplete sync marker pair.");
+            } else {
+              const heading = "#### Fasten Your Seat Belts — Applied AI Product Studio";
+              const headingIndex = profileReadme.indexOf(heading);
+              const cellEnd = profileReadme.indexOf("\n</td>", headingIndex);
+              if (headingIndex < 0 || cellEnd < 0) {
+                throw new Error("Could not find the existing portfolio section in the profile README.");
+              }
+              updatedReadme = profileReadme.slice(0, headingIndex)
+                + startMarker + "\n\n" + portfolioSection + "\n\n" + endMarker
+                + profileReadme.slice(cellEnd);
+            }
+            if (updatedReadme === profileReadme) {
+              core.info("Profile README is already synchronized.");
+              return;
+            }
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path: "README.md",
+              branch: "main",
+              sha: profileFile.data.sha,
+              message: "Sync profile portfolio with current project progress",
+              content: Buffer.from(updatedReadme, "utf8").toString("base64"),
+            });
+            core.info(`Synced ${projectItems.length} projects and ${progressItems.length} recent updates.`);
