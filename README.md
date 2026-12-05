@@ -80,13 +80,57 @@ FastAPI speech backend: chunking, multi-model Egyptian Arabic analysis, Docker-r
 <tr>
 <td colspan="2" valign="top">
 
-#### Fasten Your Seat Belts — Applied AI Product Studio
-[Repository](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/main) · [Live product studio](https://sober-migo-fasten-your-seat-belts-ai.hf.space/) · [All five recorded demos](https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/main/README.md#full-portfolio-demo)
+<!-- FASTEN_PORTFOLIO_START -->
 
-Five customer-facing AI products built on real-world datasets, with training work separated from product applications and a shared custom frontend.
+#### Fasten Your Seat Belts — Applied AI Product Studio
+
+<p><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/tree/main">Repository</a> · <a href="https://sober-migo.github.io/Fasten_Your_Seat_Belts/">Live portfolio</a> · <a href="https://sober-migo-fasten-your-seat-belts-ai.hf.space/">Interactive product studio</a></p>
+
+Five customer-facing products with separate training and app layers. Project descriptions and recent work sync from the repository.
 
 <img src="https://raw.githubusercontent.com/Sober-Migo/Fasten_Your_Seat_Belts/main/assets/full-demo.gif" alt="Full portfolio demo showing all five products" width="100%"/>
 
+<details>
+
+<summary>Current projects and progress</summary>
+
+<ul>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/main/01_machine_learning/README.md"><strong>01 — Store Sales Outlook</strong></a><br><strong>Data:</strong> Walmart weekly sales · 421,570 source rows · <strong>Method:</strong> Random Forest with calendar and lag features · <strong>Progress:</strong> Chronological holdout and store-level forecast</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/main/02_deep_learning/README.md"><strong>02 — Apparel Vision</strong></a><br><strong>Data:</strong> Fashion Product Images (Small) · <strong>Method:</strong> PyTorch CNN · <strong>Progress:</strong> Six-category image classification</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/main/03_nlp/README.md"><strong>03 — Voice of the Customer</strong></a><br><strong>Data:</strong> Women's E-Commerce Clothing Reviews · <strong>Method:</strong> TF-IDF and Logistic Regression · <strong>Progress:</strong> Review triage with uncertainty and phrase signals</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/main/04_generative_ai_llms/README.md"><strong>04 — Product Q&amp;A Finder</strong></a><br><strong>Data:</strong> Amazon Cell Phones Q&amp;A · 20,000 indexed records · <strong>Method:</strong> TF-IDF retrieval · <strong>Progress:</strong> Evidence-based historical answers; no generated claims</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/blob/main/05_applied_systems/01_hermes_sql_assistant/README.md"><strong>05 — Hermes SQL Assistant</strong></a><br><strong>Data:</strong> Kaggle Online Retail · 541,909 transactions · <strong>Method:</strong> FastAPI and read-only SQL execution · <strong>Progress:</strong> Revenue, country, product, and monthly analysis</li>
+
+</ul>
+
+</details>
+
+<details>
+
+<summary>Recent repository updates</summary>
+
+<ul>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/95574346ad5cfddd294ebd8bf94905e934d66706">Declare Starlette TestClient dependency</a> · 2026-12-03</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/993b18319a18e0fd9d199548464173489f301e02">Refresh product demo recordings and avoid ZeroGPU quota</a> · 2026-12-03</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/838a482ce624cd265e0761259a62c189aba92172">Add recorded demos to product portfolio</a> · 2026-12-03</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/c11fcb504d42f25af1268205daa3d3462a548229">Deploy product studio to Hugging Face ZeroGPU</a> · 2026-12-02</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/8f983a0a451e5751a80baddbe98f88836bcf9936">Prepare AI portfolio for Render deployment</a> · 2026-12-02</li>
+
+</ul>
+
+</details>
+
+<!-- FASTEN_PORTFOLIO_END -->
 </td>
 </tr>
 </table>
