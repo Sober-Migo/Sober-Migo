@@ -116,15 +116,15 @@ Five customer-facing products with separate training and app layers. Project des
 
 <ul>
 
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/3967162eb66a3afa0f5216f6ac21e763aa73fd9d">ci: run project tests on uv (uv sync --frozen); requirements.txt remains the pip fallback</a> · 2026-12-12</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/6feb06eed9ce4647c72327e5de3986174e3ef2ee">feat: adopt uv as primary env manager, keep pip fallback</a> · 2026-12-12</li>
+
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/e8e05a1956223b24053672e1365b190a2ba67982">uv fallback: pin requirements.txt from the uv lock, bake in the PyTorch CPU index (fixes the broken httpx2 line)</a> · 2026-12-12</li>
+
 <li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/ae5eada571de883e2f5cbcdd5305654791699268">Version portfolio assets on every deployment</a> · 2026-12-05</li>
 
 <li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/0ff446f54989854d040877db7eedd2023007348d">Merge remote-tracking branch 'origin/main'</a> · 2026-12-05</li>
-
-<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/12dee7435116e0e95f24ef45cee685d0876a8548">Bust cached portfolio assets on deploy</a> · 2026-12-05</li>
-
-<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/1a72d95680dadfaae0a4dae985b7e4d92920b502">Restore portfolio styles and bust stale CSS cache</a> · 2026-12-05</li>
-
-<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/140ce3b09c67a4f347a426dc4f5cce4ab04927b8">Merge remote-tracking branch 'origin/main'</a> · 2026-12-05</li>
 
 </ul>
 
