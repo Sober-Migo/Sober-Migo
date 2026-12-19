@@ -116,6 +116,8 @@ Five customer-facing products with separate training and app layers. Project des
 
 <ul>
 
+<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/60eb7c3d990a8029f739568406dc1906de59b474">refactor: move torch to an optional 'gpu' extra; keep torch out of the web footprint</a> · 2026-12-19</li>
+
 <li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/8b6fe766758b11b1f035684ae1d7af9f4dc448d5">build: switch torch to CUDA build (2.3.1+cu121) instead of CPU wheel</a> · 2026-12-18</li>
 
 <li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/3967162eb66a3afa0f5216f6ac21e763aa73fd9d">ci: run project tests on uv (uv sync --frozen); requirements.txt remains the pip fallback</a> · 2026-12-12</li>
@@ -123,8 +125,6 @@ Five customer-facing products with separate training and app layers. Project des
 <li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/6feb06eed9ce4647c72327e5de3986174e3ef2ee">feat: adopt uv as primary env manager, keep pip fallback</a> · 2026-12-12</li>
 
 <li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/e8e05a1956223b24053672e1365b190a2ba67982">uv fallback: pin requirements.txt from the uv lock, bake in the PyTorch CPU index (fixes the broken httpx2 line)</a> · 2026-12-12</li>
-
-<li><a href="https://github.com/Sober-Migo/Fasten_Your_Seat_Belts/commit/ae5eada571de883e2f5cbcdd5305654791699268">Version portfolio assets on every deployment</a> · 2026-12-05</li>
 
 </ul>
 
